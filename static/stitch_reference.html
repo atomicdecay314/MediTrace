@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediFlow AI - Clinical Intake Unit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #09090B;
+            color: #e5e1e4;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #131315;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #27272A;
+        }
+        .dashed-border {
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='%23424754' stroke-width='2' stroke-dasharray='6%2c 8' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+        }
+        .bento-card {
+            background-color: #18181B;
+            border: 1px solid #27272A;
+            transition: all 0.2s ease;
+        }
+        .bento-card:hover {
+            border-color: #424754;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#424754",
+                        "primary": "#adc6ff",
+                        "inverse-on-surface": "#313032",
+                        "outline": "#8c909f",
+                        "secondary": "#ffb95f",
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-bright": "#39393b",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "surface-container-lowest": "#0e0e10",
+                        "tertiary": "#ffb786",
+                        "secondary-fixed": "#ffddb8",
+                        "on-surface-variant": "#c2c6d6",
+                        "secondary-container": "#ee9800",
+                        "on-tertiary-container": "#461f00",
+                        "surface-container-low": "#1c1b1d",
+                        "on-tertiary-fixed": "#311400",
+                        "primary-container": "#4d8eff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "surface-container": "#201f22",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "inverse-surface": "#e5e1e4",
+                        "on-surface": "#e5e1e4",
+                        "surface-tint": "#adc6ff",
+                        "surface-dim": "#131315",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#502400",
+                        "on-primary-container": "#00285d",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-secondary": "#472a00",
+                        "tertiary-container": "#df7412",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#005ac2",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "on-secondary-container": "#5b3800",
+                        "surface-container-highest": "#353437",
+                        "surface-container-high": "#2a2a2c",
+                        "surface-variant": "#353437",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#d8e2ff",
+                        "on-primary-fixed": "#001a42",
+                        "on-error": "#690005",
+                        "surface": "#131315",
+                        "on-background": "#e5e1e4",
+                        "background": "#131315",
+                        "on-primary": "#002e6a",
+                        "on-secondary-fixed": "#2a1700"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "0.5rem",
+                        "unit": "4px",
+                        "container-padding": "1.5rem",
+                        "gutter": "1rem",
+                        "stack-md": "1rem"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "600" }],
+                        "headline-sm": ["18px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="flex h-screen overflow-hidden">
+<!-- Sidebar (Shared Component: SideNavBar) -->
+<aside class="w-60 h-screen fixed left-0 top-0 border-r border-outline-variant flex flex-col py-stack-md px-stack-sm bg-surface z-50">
+<div class="mb-8 px-2">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">MediFlow AI</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Clinical Intake Unit</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded transition-colors text-on-surface-variant font-medium hover:bg-surface-container-high hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">clinical_notes</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded transition-colors text-primary font-bold border-r-2 border-primary bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">Intake</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded transition-colors text-on-surface-variant font-medium hover:bg-surface-container-high hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+<span class="font-label-md text-label-md">Patient Files</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded transition-colors text-on-surface-variant font-medium hover:bg-surface-container-high hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">timeline</span>
+<span class="font-label-md text-label-md">Timeline</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded transition-colors text-on-surface-variant font-medium hover:bg-surface-container-high hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 border-t border-outline-variant pt-4">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary py-2 rounded mb-4 font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Patient
+            </button>
+<a class="flex items-center gap-3 px-3 py-2 rounded transition-colors text-on-surface-variant font-medium hover:bg-surface-container-high hover:text-on-surface" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded transition-colors text-on-surface-variant font-medium hover:bg-surface-container-high hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-error">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="flex-1 ml-60 flex flex-col min-w-0 h-screen">
+<!-- TopAppBar (Shared Component) -->
+<header class="flex justify-between items-center h-14 px-container-padding bg-surface-dim border-b border-outline-variant z-40">
+<div class="flex items-center gap-6">
+<h2 class="font-headline-sm text-headline-sm font-black text-on-surface">MediFlow Intake</h2>
+<div class="flex gap-4">
+<a class="font-label-sm text-label-sm text-primary font-bold border-b-2 border-primary pb-1" href="#">Active Cases</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant font-medium hover:text-primary transition-all" href="#">Archived</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant font-medium hover:text-primary transition-all" href="#">Analytics</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">sync</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">history</button>
+<div class="relative">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">notifications</button>
+<span class="absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a medical practitioner in clinical attire, set against a blurred, modern hospital background with cool blue and grey lighting to match a professional dark UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK9bMldA_FibIEG8ql9csKM8MFyJd4z0_QVG6s9HL0onR-QPOD-YRTsDGN1cpcyPqFXEuhtGSgByhNHWq3IxwO--2Z9sRD-6UqUkgozSpXQmiXFzB09ODegbE_G6JvFESJfmLwiI_4xJJ0eZrKYNkyJIPOEbZJPSWFJ3_3sO_0E8lXoTTCSNp1YGU04iAL7TWHDxIr75w6CBb8tFlf5duT3RUiyzdMi605USQA89u9-7MPU-PO4lif97EZtTUvK3VrKYsDLKrU9vfG"/>
+</div>
+</div>
+</header>
+<!-- Three Panel Layout -->
+<main class="flex-1 flex overflow-hidden p-gutter gap-gutter bg-background">
+<!-- Panel 1: Source Documents -->
+<section class="w-1/4 flex flex-col gap-stack-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Source Documents</h3>
+<span class="font-label-sm text-label-sm bg-surface-container-highest px-2 py-0.5 rounded text-on-surface-variant">3 Files</span>
+</div>
+<div class="dashed-border h-24 flex flex-col items-center justify-center rounded-lg cursor-pointer hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-outline mb-1">upload_file</span>
+<p class="font-label-sm text-label-sm text-outline">Drop files or click to upload</p>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar space-y-stack-sm pr-1">
+<!-- Card 1 -->
+<div class="bento-card p-stack-sm rounded-lg">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Blood_Work_2023.pdf</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Processed</span>
+</div>
+</div>
+<button class="material-symbols-outlined text-[16px] text-outline hover:text-on-surface">more_vert</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bento-card p-stack-sm rounded-lg border-l-2 border-secondary">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">image</span>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Surgical_Notes.jpg</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">OCR Pending</span>
+</div>
+</div>
+<button class="material-symbols-outlined text-[16px] text-outline hover:text-on-surface">more_vert</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bento-card p-stack-sm rounded-lg">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Discharge_Summary.pdf</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Processed</span>
+</div>
+</div>
+<button class="material-symbols-outlined text-[16px] text-outline hover:text-on-surface">more_vert</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Panel 2: Interview Workspace -->
+<section class="flex-1 flex flex-col bento-card rounded-xl overflow-hidden">
+<!-- Top Coverage Bar -->
+<div class="p-stack-md border-b border-outline-variant bg-surface-dim">
+<div class="flex items-center justify-between mb-stack-sm">
+<h4 class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Knowledge Coverage Map</h4>
+<span class="font-label-sm text-label-sm text-primary">52% Verified</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span> Medications
+                        </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/20 border border-primary/30 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span> Allergies
+                        </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]">pending</span> Surgeries
+                        </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-highest border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]">pending</span> Family History
+                        </span>
+</div>
+</div>
+<!-- Chat Area -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-stack-md space-y-6">
+<!-- AI Message -->
+<div class="flex gap-4 max-w-[85%]">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-primary-container text-[20px]">smart_toy</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-primary mb-1">MediFlow Assistant</p>
+<div class="bg-surface-container p-stack-md rounded-tr-xl rounded-br-xl rounded-bl-xl border border-outline-variant">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                                    I've analyzed the uploaded blood work and discharge summary. I noticed a discrepancy in your Metformin dosage. The summary from May 12th lists 500mg, but our records indicate 1000mg. Can you clarify which one you are currently taking?
+                                </p>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex gap-4 max-w-[85%] ml-auto flex-row-reverse text-right">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center flex-shrink-0 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface text-[20px]">person</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">John Doe</p>
+<div class="bg-primary/10 p-stack-md rounded-tl-xl rounded-bl-xl rounded-br-xl border border-primary/20">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                                    I'm definitely taking the 1000mg dosage. My endocrinologist increased it about two weeks ago after the last lab results.
+                                </p>
+</div>
+</div>
+</div>
+<!-- AI Message -->
+<div class="flex gap-4 max-w-[85%]">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-primary-container text-[20px]">smart_toy</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-primary mb-1">MediFlow Assistant</p>
+<div class="bg-surface-container p-stack-md rounded-tr-xl rounded-br-xl rounded-bl-xl border border-outline-variant">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                                    Understood. I've flagged this for clinical verification. Regarding your appendectomy in 2021, do you recall the specific hospital or any complications following the surgery?
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-stack-md border-t border-outline-variant bg-surface-dim">
+<div class="relative">
+<textarea class="w-full bg-background border border-outline-variant rounded-lg p-3 pr-12 text-body-md focus:border-primary focus:ring-0 resize-none h-20 transition-all placeholder:text-outline" placeholder="Type interview response or clinical note..."></textarea>
+<button class="absolute bottom-3 right-3 w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary">mic</span>
+</button>
+</div>
+<div class="flex justify-between items-center mt-2">
+<p class="font-label-sm text-label-sm text-outline">Press <kbd class="bg-surface-container-high px-1 rounded">Cmd+Enter</kbd> to send</p>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-1.5 rounded-full font-bold hover:opacity-90 transition-opacity">Submit Observation</button>
+</div>
+</div>
+</section>
+<!-- Panel 3: Timeline -->
+<section class="w-1/4 flex flex-col gap-stack-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Verified Timeline</h3>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface">filter_list</span>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar space-y-4 pr-1 relative">
+<!-- Vertical Line -->
+<div class="absolute left-[17px] top-4 bottom-4 w-[1px] bg-outline-variant"></div>
+<!-- Conflict Card -->
+<div class="relative z-10 pl-10">
+<div class="absolute left-0 top-3 w-9 h-9 rounded-full bg-secondary/10 border-2 border-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="bg-secondary/5 border border-secondary p-stack-sm rounded-lg shadow-lg">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase">Conflict Detected</span>
+<span class="font-label-sm text-label-sm text-outline">Action Required</span>
+</div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold">Metformin Dosage</h5>
+<div class="mt-2 space-y-1">
+<div class="flex justify-between text-[11px] font-medium p-1 rounded bg-surface-container">
+<span class="text-on-surface-variant">Discharge_Summary.pdf</span>
+<span class="text-on-surface">500mg</span>
+</div>
+<div class="flex justify-between text-[11px] font-medium p-1 rounded bg-surface-container">
+<span class="text-on-surface-variant">Patient Interview</span>
+<span class="text-primary">1000mg</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Card 1 -->
+<div class="relative z-10 pl-10">
+<div class="absolute left-2.5 top-4 w-4 h-4 rounded-full bg-primary border-4 border-surface"></div>
+<div class="bento-card p-stack-sm rounded-lg">
+<p class="font-label-sm text-label-sm text-outline mb-1">May 12, 2023</p>
+<h5 class="font-label-md text-label-md text-on-surface font-bold">Type 2 Diabetes Diagnosis</h5>
+<div class="flex items-center gap-2 mt-2">
+<span class="bg-primary/20 text-primary text-[10px] px-1.5 py-0.5 rounded uppercase font-bold tracking-tighter">High Confidence</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant italic">3 sources merged</span>
+</div>
+</div>
+</div>
+<!-- Timeline Card 2 -->
+<div class="relative z-10 pl-10">
+<div class="absolute left-2.5 top-4 w-4 h-4 rounded-full bg-outline-variant border-4 border-surface"></div>
+<div class="bento-card p-stack-sm rounded-lg">
+<p class="font-label-sm text-label-sm text-outline mb-1">Mar 08, 2021</p>
+<h5 class="font-label-md text-label-md text-on-surface font-bold">Appendectomy</h5>
+<div class="flex items-center gap-2 mt-2">
+<span class="bg-surface-container-highest text-on-surface-variant text-[10px] px-1.5 py-0.5 rounded uppercase font-bold tracking-tighter">Medium Confidence</span>
+</div>
+</div>
+</div>
+<!-- Timeline Card 3 (Empty State/Next) -->
+<div class="relative z-10 pl-10 opacity-50">
+<div class="absolute left-2.5 top-4 w-4 h-4 rounded-full border-2 border-outline-variant bg-transparent"></div>
+<div class="border border-dashed border-outline-variant p-stack-sm rounded-lg">
+<p class="font-label-sm text-label-sm text-outline">Historical health record search in progress...</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container p-stack-sm rounded-lg border border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="p-1.5 rounded-md bg-primary/10">
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Verification Engine</p>
+<p class="font-label-sm text-label-sm text-outline">Real-time cross-referencing active</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        // Simple hover effect for timeline cards
+        document.querySelectorAll('.bento-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateX(2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateX(0)';
+            });
+        });
+
+        // Chat scroll to bottom (mock)
+        const chatContainer = document.querySelector('.custom-scrollbar');
+        if (chatContainer) {
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+    </script>
+</body></html>

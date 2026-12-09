@@ -9,9 +9,12 @@ from database import SessionLocal, get_db
 from models import Conflict, Event, RawSource, Session
 from schemas import (
     CanonicalEventOut, ConflictOut, ConflictResolveIn,
-    EventOut, EventPatchIn, EventPatchOut, ExtractOut, TimelineOut,
+    EventOut, EventPatchIn, EventPatchOut, ExtractOut, ProvenanceMemberOut, SummaryOut, TimelineOut,
 )
 from services import extractor, fusion
+from services.provenance import walk_cluster
+from services import summary as summary_svc
+from services.summary import SummaryServiceBusyError
 
 logger = logging.getLogger(__name__)
 
@@ -345,6 +348,47 @@ def get_timeline(session_id: str, db: DBSession = Depends(get_db)):
         events=event_outs,
         conflicts=conflict_outs,
     )
+
+
+@router.get("/{session_id}/events/{event_id}/provenance", response_model=list[ProvenanceMemberOut])
+def get_event_provenance(session_id: str, event_id: str, db: DBSession = Depends(get_db)):
+    """
+    Return every Event in the same cluster as event_id, enriched with the
+    RawSource kind/label. Canonical member first, then by source_id.
+    Read-only: no writes, no commits.
+    """
+    event = db.get(Event, event_id)
+    if not event or event.session_id != session_id:
+        raise HTTPException(status_code=404, detail="Event not found")
+
+    return walk_cluster(event, db)
+
+
+@router.get("/{session_id}/summary", response_model=SummaryOut)
+def get_summary(session_id: str, db: DBSession = Depends(get_db)):
+    """
+    Generate a doctor-facing narrative summary of the verified timeline via
+    a single Gemini call. Provenance is assembled server-side via walk_cluster;
+    no mutations, no persisted state.
+    """
+    session = db.get(Session, session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Session not found")
+    if session.status != "timeline_generated":
+        raise HTTPException(
+            status_code=409,
+            detail="Timeline must be generated before a summary can be produced",
+        )
+    try:
+        return summary_svc.generate_summary(session_id, db)
+    except SummaryServiceBusyError as exc:
+        # Transient provider overload — all retries exhausted
+        raise HTTPException(status_code=503, detail=str(exc))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:
+        logger.error("Summary generation failed for session %s: %s", session_id, exc)
+        raise HTTPException(status_code=500, detail=str(exc))
 
 
 @router.patch("/{session_id}/conflicts/{conflict_id}")
