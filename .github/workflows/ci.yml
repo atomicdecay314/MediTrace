@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+      - name: App boots
+        run: |
+          timeout 10 uvicorn main:app --port 8000 &
+          sleep 5
+          curl --fail -s http://localhost:8000/ > /dev/null
+          curl --fail -s http://localhost:8000/openapi.json > /dev/null
