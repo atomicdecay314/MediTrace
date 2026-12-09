@@ -1,4 +1,4 @@
-# Python 3.11+ required (3.12 confirmed on this machine)
+# Python 3.11+ required (developed on 3.12)
 fastapi==0.115.6
 uvicorn[standard]==0.32.1
 sqlalchemy==2.0.36
@@ -11,5 +11,3 @@ python-multipart==0.0.32
 pdfplumber==0.11.10
 pdf2image==1.17.0
 Pillow==12.2.0
-# PHASE 4+: pypdf (if needed for extraction fallback)
-# pypdf==5.1.0
