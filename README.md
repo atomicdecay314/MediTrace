@@ -25,7 +25,8 @@ Before a consultation, a doctor needs the patient's history — conditions, medi
 | **3. Event extraction** | Every source is converted into structured events (diagnosis, medication, procedure, lab, allergy, …) with normalized dates, date precision, a confidence score and the **exact source snippet** it came from. |
 | **4. Timeline fusion** | Events are clustered deterministically (normalized drug/diagnosis keys + date buckets), then each cluster is merged by the LLM using a **source trust hierarchy** (typed doc > handwritten > interview — except "is this still ongoing?", where the patient wins). |
 | **5. Conflict flagging** | Date, dose/value mismatches and outright contradictions are recorded as conflicts with a one-line, actionable explanation. A cross-cluster pass catches contradictions between different events. |
-| **6. Doctor review UI** | Chronological timeline with confidence badges, provenance (click an event to see where it came from), inline manual edits, and conflict resolution. Dark clinical theme with a light-mode toggle. |
+| **6. Doctor review UI** | Chronological timeline with confidence badges, provenance (click an event to see every source that contributed to it), inline manual edits, and conflict resolution. Dark clinical theme with a light-mode toggle. |
+| **7. Clinical summary** | One click generates a doctor-facing narrative grouped into sections (e.g. Active Conditions, Medications), where **every claim is cited** back to the events and source snippets it came from, and unresolved conflicts are called out. |
 
 ## Architecture
 
@@ -45,6 +46,8 @@ flowchart LR
     DB --> F[Fusion engine<br/>cluster → LLM merge<br/>→ contradiction pass]
     F -->|canonical events<br/>+ conflicts| DB
     DB --> UI[Doctor review UI]
+    DB --> S[Clinical summary<br/>cited narrative]
+    S --> UI
 ```
 
 **Data model** — five tables: `Patient` → `Session` → `RawSource` (each interview/document) → `Event` (extracted facts, with `cluster_id`, `is_canonical`, `source_snippet`) and `Conflict` (pairs of events + type + resolution).
@@ -123,6 +126,8 @@ All endpoints are under `/api`. Full schemas at `/docs`.
 | `POST` | `/sessions/{id}/timeline/generate` | Run fusion + conflict detection |
 | `GET` | `/sessions/{id}/timeline` | Fused timeline with conflicts |
 | `PATCH` | `/sessions/{id}/conflicts/{conflict_id}` | Resolve a conflict |
+| `GET` | `/sessions/{id}/events/{event_id}/provenance` | Every source event merged into this one |
+| `GET` | `/sessions/{id}/summary` | Cited clinical summary of the timeline |
 
 ## Project structure
 
@@ -141,6 +146,8 @@ MediTrace/
 │   ├── extractor.py     # Source → structured events (+ retry/backoff)
 │   ├── dates.py         # Messy clinical date normalization
 │   ├── fusion.py        # Clustering, LLM merge, conflict detection
+│   ├── provenance.py    # Walks a fused cluster back to its sources
+│   ├── summary.py       # Cited clinical summary generation
 │   └── gemini_client.py # JSON-mode client with repair
 ├── prompts/             # All LLM prompts as plain text
 ├── static/index.html    # Doctor-facing single-page UI
@@ -162,13 +169,12 @@ Development was verified end-to-end against synthetic patients (e.g. a diabetic 
 
 - **Deterministic clustering before the LLM.** Grouping candidates with normalized keys keeps LLM calls small, cheap and auditable; the model only merges what the algorithm already thinks is the same event, and can split out mismatches.
 - **Trust hierarchy with one exception.** Documents win on dates and doses; the patient wins on whether something is *current*, because an old prescription doesn't prove present use.
-- **Provenance everywhere.** Every event stores the snippet it was extracted from, so a doctor can verify any line in seconds instead of trusting the model.
+- **Provenance everywhere.** Every event stores the snippet it was extracted from, and the summary cites events rather than free text, so a doctor can verify any line in seconds instead of trusting the model.
 - **Never invent.** Prompts forbid fabricating dates or values; unknown dates keep the widest supported range with lowered confidence.
 
 ## Roadmap
 
 - [ ] Generalized adaptive follow-up questions across every interview topic
-- [ ] Doctor-facing clinical summary with inline citations
 - [ ] Extend the test suite to fusion clustering and extraction parsing
 - [ ] Docker image for one-command setup
 
